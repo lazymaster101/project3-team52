@@ -52,23 +52,29 @@ function CartModal ({onClose, orderList, clearOrderList, incrementQuantity, decr
             console.log(error);
         });
         console.log('Order placed successfully!');
-
         // update total_rewards_points
         if(applyDiscount) {
             try {
-                await axios.get(SERVER_API + "cashier/updateCustomer", {
-                    params: { customerID: customerID, pointsUsed: deductedUserPoints }
-                });
                 onClose();
                 displaySuccessful();
                 clearOrderList([]);
+                await axios.get(SERVER_API + "cashier/updateCustomer", {
+                    params: { customerID: customerID, pointsUsed: deductedUserPoints }
+                });
+
+                // onClose();
+                
+                console.log("I get here");
             } catch (error) {
                 console.error('Error updating customer reward points:', error);
             }
         }
-        onClose();
-        displaySuccessful();
-        clearOrderList([]);
+        // else{
+        //     onClose();
+        //     displaySuccessful();
+        //     clearOrderList([]);
+        // }
+        
     };
 
     return (
@@ -175,7 +181,6 @@ function CartModal ({onClose, orderList, clearOrderList, incrementQuantity, decr
                                     </div>
                                 )
                             }
-                           
                             
                             <hr>
                             </hr>
